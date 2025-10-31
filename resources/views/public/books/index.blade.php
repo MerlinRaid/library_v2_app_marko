@@ -2,8 +2,21 @@
 
 @section('title', 'Raamatud')
 
+
+
 @section('content')
-    <h1 class="mb-4">Raamatud</h1>
+    <div class="d-flex justify-content-between align-items-center mb-3">
+    <h1>Raamatud</h1>
+    <form action="{{ route('books.index') }}" method="GET" class="d-flex" role="search">
+        <input name="search" type="search" value="{{ request('search') }}" class="form-control me-2"
+               placeholder="Otsi raamatuid..." minlength="3">
+        <button class="btn btn-outline-primary" type="submit">Otsi</button>
+    </form>
+
+    <a href="{{ route('books.table') }}" class="btn btn-outline-primary">
+        <i class="fa-solid fa-table me-1"></i> Tabelivaade
+    </a>
+</div>
 
     @if($books->count())
         <div class="row row-cols-1 row-cols-sm-2 row-cols-md-3 row-cols-lg-4 g-3">

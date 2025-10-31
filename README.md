@@ -1,5 +1,13 @@
 # Libaray v2 App
 
+## Sisselogimise info õpetajale
+
+Süsteemis on vaikimisi administraatorikonto:
+    E-post: marko.livental@rako.edu.ee
+    Parool: salasõna123
+-Esmakordsel sisselogimisel tuleb parool kohustuslikult muuta.
+-Kui kasutate Google konto kaudu sisselogimist, ei nõuta parooli muutmist, kuna kontol pole lokaalset parooli.
+
 Tegevused mis on tehtud, on [COMMANDS.md](COMMANDS.md) failis.
 
 # Paigaldamine

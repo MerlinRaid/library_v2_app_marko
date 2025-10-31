@@ -90,4 +90,51 @@ class AdminBookController extends Controller {
         return redirect()->route('admin.books.index')
             ->with('status', 'Raamat kustutatud.');
     }
+    public function importForm() {
+    return view('admin.books.import');
+    }
+
+    public function import(Request $request) {
+    $request->validate([
+        'csv' => ['required', 'file', 'mimes:csv,txt'],
+    ]);
+
+    $file = fopen($request->file('csv')->getRealPath(), 'r');
+    $header = fgetcsv($file, 0, ';'); 
+    $count = 0;
+
+    while (($row = fgetcsv($file, 0, ';')) !== false) {
+        $data = array_combine($header, $row);
+
+        if (empty($data['Raamatunimi'])) {
+            continue; 
+        }
+
+        $author = Author::firstOrCreate([
+            'name' => $data['Autor'] ?? 'Tundmatu',
+        ]);
+
+        $bookData = [
+            'author_id'      => $author->id,
+            'title'          => $data['Raamatunimi'],
+            'published_year' => $data['Aasta'] ?? null,
+            'isbn' => !empty($data['Isbn']) ? $data['Isbn'] : null,
+            'pages'          => $data['Lehekülgi'] ?? null,
+        ];
+
+        Book::firstOrCreate(
+            ['title' => $bookData['title'], 'author_id' => $author->id],
+            $bookData
+        );
+
+        $count++;
+    }
+
+    fclose($file);
+
+    return redirect()->route('admin.books.index')
+        ->with('status', "$count raamatut imporditud CSV failist.");
+    }
+
+
 }

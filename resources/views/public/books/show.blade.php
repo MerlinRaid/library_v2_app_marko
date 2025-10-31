@@ -33,12 +33,9 @@
                     <td>
                         @if($book->isbn)
                             {{ $book->isbn }}
-                            <br>
-                            <a href="https://rahvaraamat.ee/et/s?searchQuery={{ $book->isbn }}" target="_blank" rel="noopener">
-                                Otsi Rahva Raamatust
-                            </a>
+                        
                         @else
-                            -
+                            
                         @endif
                     </td>
                 </tr>

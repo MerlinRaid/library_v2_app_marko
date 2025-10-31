@@ -3,11 +3,19 @@
 @section('title', 'Raamatud (admin)')
 
 @section('content')
-<div class="container my-4">
-  <div class="d-flex justify-content-between align-items-center mb-3">
+<div class="d-flex justify-content-between align-items-center mb-3">
     <h1 class="h4 mb-0">Raamatud</h1>
-    <a href="{{ route('admin.books.create') }}" class="btn btn-primary">Lisa raamat</a>
-  </div>
+
+    <div class="d-flex gap-2">
+        <a href="{{ route('admin.books.create') }}" class="btn btn-primary">
+            <i class="fa-solid fa-plus me-1"></i> Lisa raamat
+        </a>
+        <a href="{{ route('admin.books.import.form') }}" class="btn btn-outline-primary">
+            <i class="fa-solid fa-file-import me-1"></i> Impordi raamatud
+        </a>
+    </div>
+</div>
+
 
   @if(session('status'))
     <div class="alert alert-success">{{ session('status') }}</div>
